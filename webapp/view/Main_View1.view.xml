@@ -43,6 +43,9 @@
 					items="{
 						path: '/EMP_PAUSESet'
 					}"
+					growing="true"
+					growingThreshold="5"
+					growingScrollToLoad="true"
 				>
 					<columns>
 						<Column id="_IDGenColumn" minScreenWidth="Tablet" demandPopin="true">
