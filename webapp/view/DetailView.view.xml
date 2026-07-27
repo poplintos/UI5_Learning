@@ -1,0 +1,12 @@
+<mvc:View id="_IDGenView" controllerName="zhs.hr.pause.controller.DetailView"
+xmlns:mvc="sap.ui.core.mvc"
+xmlns="sap.m">
+
+    <Page id="page" title="Pause Detail" showHeader="false">
+        <content>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

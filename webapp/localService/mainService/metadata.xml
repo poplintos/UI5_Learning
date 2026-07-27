@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="http://p1decc.haascnc.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://p1decc.haascnc.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://p1decc.haascnc.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://p1decc.haascnc.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://p1decc.haascnc.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://p1decc.haascnc.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZZWRK_PAUSE_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="EMP_PAUSE" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Mandt"/>
+                    <PropertyRef Name="Workdate"/>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="Awart"/>
+                    <PropertyRef Name="Zindex"/>
+                    <PropertyRef Name="CatsDate"/>
+                    <PropertyRef Name="Beguz"/>
+                </Key>
+                <Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Client"/>
+                <Property Name="Workdate" Type="Edm.DateTime" Nullable="false" Precision="7" sap:label="Date"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Personnel no."/>
+                <Property Name="Awart" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Att./abs. type"/>
+                <Property Name="Zindex" Type="Edm.String" Nullable="false" MaxLength="6" sap:label="Counter"/>
+                <Property Name="CatsDate" Type="Edm.DateTime" Nullable="false" Precision="7" sap:label="Date"/>
+                <Property Name="Beguz" Type="Edm.Time" Nullable="false" Precision="0" sap:label="Start time"/>
+                <Property Name="Enduz" Type="Edm.Time" Nullable="false" Precision="0" sap:label="End time"/>
+                <Property Name="AutoClose" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Indicator that punch out was auto closed"/>
+                <Property Name="Aufnr" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Order"/>
+                <Property Name="Vornr" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Activity"/>
+                <Property Name="Counter" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Counter"/>
+                <Property Name="Pause" Type="Edm.Boolean" Nullable="false" sap:label="Checkbox"/>
+            </EntityType>
+            <EntityContainer Name="ZZWRK_PAUSE_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="EMP_PAUSESet" EntityType="ZZWRK_PAUSE_SRV.EMP_PAUSE" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.TextArrangement" EnumMember="com.sap.vocabularies.UI.v1.TextArrangementType/"/>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.Contacts">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.Facets">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.FilterFacets">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.GeoLocations">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.HeaderFacets">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.Identification">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.LineItem">
+                    <Collection>
+                        <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Label" String="Work Date"/>
+                            <PropertyValue Property="Criticality" EnumMember=""/>
+                            <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                            <PropertyValue Property="IconUrl" String=""/>
+                            <PropertyValue Property="Value" Path="Workdate"/>
+                        </Record>
+                        <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Label" String="Employee"/>
+                            <PropertyValue Property="Criticality" EnumMember=""/>
+                            <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                            <PropertyValue Property="IconUrl" String=""/>
+                            <PropertyValue Property="Value" Path="Pernr"/>
+                        </Record>
+                        <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Label" String=""/>
+                            <PropertyValue Property="Criticality" EnumMember=""/>
+                            <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                            <PropertyValue Property="IconUrl" String=""/>
+                            <PropertyValue Property="Value" Path="Awart"/>
+                        </Record>
+                        <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Label" String=""/>
+                            <PropertyValue Property="Criticality" EnumMember=""/>
+                            <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                            <PropertyValue Property="IconUrl" String=""/>
+                            <PropertyValue Property="Value" Path="Zindex"/>
+                        </Record>
+                        <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Label" String=""/>
+                            <PropertyValue Property="Criticality" EnumMember=""/>
+                            <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                            <PropertyValue Property="IconUrl" String=""/>
+                            <PropertyValue Property="Value" Path="Aufnr"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.QuickCreateFacets">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.QuickViewFacets">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.SelectionFields">
+                    <Collection>
+                        <PropertyPath>Workdate</PropertyPath>
+                        <PropertyPath>Pernr</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.StatusInfo">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.Badge">
+                    <Record Type="com.sap.vocabularies.UI.v1.BadgeType">
+                        <PropertyValue Property="HeadLine">
+                            <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                                <PropertyValue Property="Label" String=""/>
+                                <PropertyValue Property="Criticality" EnumMember=""/>
+                                <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                                <PropertyValue Property="IconUrl" String=""/>
+                                <PropertyValue Property="Value" Path=""/>
+                                <PropertyValue Property="Title">
+                                    <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                                        <PropertyValue Property="Label" String=""/>
+                                        <PropertyValue Property="Criticality" EnumMember=""/>
+                                        <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                                        <PropertyValue Property="IconUrl" String=""/>
+                                        <PropertyValue Property="Value" Path=""/>
+                                        <PropertyValue Property="ImageUrl" String=""/>
+                                        <PropertyValue Property="TypeImageUrl" String=""/>
+                                        <PropertyValue Property="MainInfo">
+                                            <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                                                <PropertyValue Property="Label" String=""/>
+                                                <PropertyValue Property="Criticality" EnumMember=""/>
+                                                <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                                                <PropertyValue Property="IconUrl" String=""/>
+                                                <PropertyValue Property="Value" Path=""/>
+                                                <PropertyValue Property="SecondaryInfo">
+                                                    <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                                                        <PropertyValue Property="Label" String=""/>
+                                                        <PropertyValue Property="Criticality" EnumMember=""/>
+                                                        <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                                                        <PropertyValue Property="IconUrl" String=""/>
+                                                        <PropertyValue Property="Value" Path=""/>
+                                                    </Record>
+                                                </PropertyValue>
+                                            </Record>
+                                        </PropertyValue>
+                                    </Record>
+                                </PropertyValue>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.Chart">
+                    <Record Type="com.sap.vocabularies.UI.v1.ChartDefinitionType">
+                        <PropertyValue Property="Title" String=""/>
+                        <PropertyValue Property="Description" String=""/>
+                        <PropertyValue Property="ChartType" EnumMember=""/>
+                        <PropertyValue Property="Measures">
+                            <Collection/>
+                        </PropertyValue>
+                        <PropertyValue Property="MeasureAttributes">
+                            <Collection/>
+                        </PropertyValue>
+                        <PropertyValue Property="Dimensions">
+                            <Collection/>
+                        </PropertyValue>
+                        <PropertyValue Property="DimensionAttributes">
+                            <Collection/>
+                        </PropertyValue>
+                        <PropertyValue Property="Actions">
+                            <Collection/>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.DataPoint">
+                    <Record Type="com.sap.vocabularies.UI.v1.DataPointType">
+                        <PropertyValue Property="Title" String=""/>
+                        <PropertyValue Property="Description" String=""/>
+                        <PropertyValue Property="LongDescription" String=""/>
+                        <PropertyValue Property="Value" Path=""/>
+                        <PropertyValue Property="TargetValue" Path=""/>
+                        <PropertyValue Property="ForecastValue" Path=""/>
+                        <PropertyValue Property="ValueFormat">
+                            <Record Type="com.sap.vocabularies.UI.v1.NumberFormat">
+                                <PropertyValue Property="Visualization" EnumMember=""/>
+                                <PropertyValue Property="SampleSize" Path=""/>
+                                <PropertyValue Property="ReferencePeriod">
+                                    <Record Type="com.sap.vocabularies.UI.v1.ReferencePeriod">
+                                        <PropertyValue Property="Description" String=""/>
+                                        <PropertyValue Property="Criticality" EnumMember=""/>
+                                        <PropertyValue Property="CriticalityCalculation">
+                                            <Record Type="com.sap.vocabularies.UI.v1.CriticalityCalculationType">
+                                                <PropertyValue Property="AcceptanceRangeLowValue" Path=""/>
+                                                <PropertyValue Property="AcceptanceRangeHighValue" Path=""/>
+                                                <PropertyValue Property="ToleranceRangeLowValue" Path=""/>
+                                                <PropertyValue Property="ToleranceRangeHighValue" Path=""/>
+                                                <PropertyValue Property="DeviationRangeLowValue" Path=""/>
+                                                <PropertyValue Property="DeviationRangeHighValue" Path=""/>
+                                                <PropertyValue Property="ImprovementDirection" EnumMember=""/>
+                                                <PropertyValue Property="Trend" EnumMember=""/>
+                                                <PropertyValue Property="TrendCalculation">
+                                                    <Record Type="com.sap.vocabularies.UI.v1.TrendCalculationType">
+                                                        <PropertyValue Property="ReferenceValue" Path=""/>
+                                                        <PropertyValue Property="IsRelativeDifference" Bool="false"/>
+                                                    </Record>
+                                                </PropertyValue>
+                                            </Record>
+                                        </PropertyValue>
+                                    </Record>
+                                </PropertyValue>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.FieldGroup">
+                    <Record Type="com.sap.vocabularies.UI.v1.FieldGroupType">
+                        <PropertyValue Property="Label" String=""/>
+                        <PropertyValue Property="Data">
+                            <Collection/>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.GeoLocation">
+                    <Record Type="com.sap.vocabularies.UI.v1.GeoLocationType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.HeaderInfo">
+                    <Record Type="com.sap.vocabularies.UI.v1.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String=""/>
+                        <PropertyValue Property="TypeNamePlural" String=""/>
+                        <PropertyValue Property="Title">
+                            <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                                <PropertyValue Property="Label" String=""/>
+                                <PropertyValue Property="Criticality" EnumMember=""/>
+                                <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                                <PropertyValue Property="IconUrl" String=""/>
+                                <PropertyValue Property="Value" Path=""/>
+                                <PropertyValue Property="Description">
+                                    <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                                        <PropertyValue Property="Label" String=""/>
+                                        <PropertyValue Property="Criticality" EnumMember=""/>
+                                        <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                                        <PropertyValue Property="IconUrl" String=""/>
+                                        <PropertyValue Property="Value" Path=""/>
+                                        <PropertyValue Property="ImageUrl" String=""/>
+                                        <PropertyValue Property="TypeImageUrl" String=""/>
+                                    </Record>
+                                </PropertyValue>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.MediaResource">
+                    <Record Type="com.sap.vocabularies.UI.v1.MediaResourceType">
+                        <PropertyValue Property="Url" String=""/>
+                        <PropertyValue Property="ContentType" String=""/>
+                        <PropertyValue Property="ByteSize" Int="0"/>
+                        <PropertyValue Property="Thumbnail">
+                            <Record Type="com.sap.vocabularies.UI.v1.ImageType">
+                                <PropertyValue Property="Url" String=""/>
+                                <PropertyValue Property="Width" String=""/>
+                                <PropertyValue Property="Height" String=""/>
+                                <PropertyValue Property="Title">
+                                    <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                                        <PropertyValue Property="Label" String=""/>
+                                        <PropertyValue Property="Criticality" EnumMember=""/>
+                                        <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                                        <PropertyValue Property="IconUrl" String=""/>
+                                        <PropertyValue Property="Value" Path=""/>
+                                        <PropertyValue Property="Description">
+                                            <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                                                <PropertyValue Property="Label" String=""/>
+                                                <PropertyValue Property="Criticality" EnumMember=""/>
+                                                <PropertyValue Property="CriticalityRepresentation" EnumMember=""/>
+                                                <PropertyValue Property="IconUrl" String=""/>
+                                                <PropertyValue Property="Value" Path=""/>
+                                            </Record>
+                                        </PropertyValue>
+                                    </Record>
+                                </PropertyValue>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.PresentationVariant">
+                    <Record Type="com.sap.vocabularies.UI.v1.PresentationVariantType">
+                        <PropertyValue Property="ID" String=""/>
+                        <PropertyValue Property="Text" String=""/>
+                        <PropertyValue Property="MaxItems" Int="0"/>
+                        <PropertyValue Property="GroupBy">
+                            <Collection/>
+                        </PropertyValue>
+                        <PropertyValue Property="TotalBy">
+                            <Collection/>
+                        </PropertyValue>
+                        <PropertyValue Property="Total">
+                            <Collection/>
+                        </PropertyValue>
+                        <PropertyValue Property="IncludeGrandTotal" Bool="false"/>
+                        <PropertyValue Property="InitialExpansionLevel" Int="0"/>
+                        <PropertyValue Property="Visualizations">
+                            <Collection/>
+                        </PropertyValue>
+                        <PropertyValue Property="RequestAtLeast">
+                            <Collection/>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.SelectionPresentationVariant">
+                    <Record Type="com.sap.vocabularies.UI.v1.SelectionPresentationVariantType">
+                        <PropertyValue Property="ID" String=""/>
+                        <PropertyValue Property="Text" String=""/>
+                        <PropertyValue Property="SelectionVariant">
+                            <Record Type="com.sap.vocabularies.UI.v1.SelectionVariantType">
+                                <PropertyValue Property="ID" String=""/>
+                                <PropertyValue Property="Text" String=""/>
+                                <PropertyValue Property="Parameters">
+                                    <Collection/>
+                                </PropertyValue>
+                                <PropertyValue Property="FilterExpression" String=""/>
+                                <PropertyValue Property="SelectOptions">
+                                    <Collection/>
+                                </PropertyValue>
+                                <PropertyValue Property="PresentationVariant">
+                                    <Record Type="com.sap.vocabularies.UI.v1.PresentationVariantType">
+                                        <PropertyValue Property="ID" String=""/>
+                                        <PropertyValue Property="Text" String=""/>
+                                        <PropertyValue Property="MaxItems" Int="0"/>
+                                        <PropertyValue Property="GroupBy">
+                                            <Collection/>
+                                        </PropertyValue>
+                                        <PropertyValue Property="TotalBy">
+                                            <Collection/>
+                                        </PropertyValue>
+                                        <PropertyValue Property="Total">
+                                            <Collection/>
+                                        </PropertyValue>
+                                        <PropertyValue Property="IncludeGrandTotal" Bool="false"/>
+                                        <PropertyValue Property="InitialExpansionLevel" Int="0"/>
+                                        <PropertyValue Property="Visualizations">
+                                            <Collection/>
+                                        </PropertyValue>
+                                        <PropertyValue Property="RequestAtLeast">
+                                            <Collection/>
+                                        </PropertyValue>
+                                    </Record>
+                                </PropertyValue>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZWRK_PAUSE_SRV.EMP_PAUSE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.UI.v1.SelectionVariant">
+                    <Record Type="com.sap.vocabularies.UI.v1.SelectionVariantType">
+                        <PropertyValue Property="ID" String=""/>
+                        <PropertyValue Property="Text" String=""/>
+                        <PropertyValue Property="Parameters">
+                            <Collection/>
+                        </PropertyValue>
+                        <PropertyValue Property="FilterExpression" String=""/>
+                        <PropertyValue Property="SelectOptions">
+                            <Collection/>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="http://p1decc.haascnc.com:443/sap/opu/odata/sap/ZZWRK_PAUSE_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://p1decc.haascnc.com:443/sap/opu/odata/sap/ZZWRK_PAUSE_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

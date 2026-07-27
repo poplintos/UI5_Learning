@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="employeeValueHelpDialog"
+        title="Select Employees"
+        noDataText="No Employees Found"
+        search=".onValueHelpSearch"
+        confirm=".onValueHelpConfirm"
+        cancel=".onValueHelpCancel"
+        multiSelect="true"
+        items="{path: '/EMPLOYEESet'}">
+        <StandardListItem id="_IDGenStandardListItem"
+            title="{Pernr}"
+            description="{Sname}"
+            type="Active" />
+    </SelectDialog>
+</core:FragmentDefinition>
